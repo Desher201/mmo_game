@@ -1,0 +1,55 @@
+import random
+from abc import ABC, abstractmethod
+from typing import Final, final
+
+
+class Hero(ABC):
+    __MAX_HP: Final[int] = 300
+    __MAX_ATTACK: int = 500
+
+    def __init__(self, name: str, hp: int, max_attack: int) -> None:
+        # Properties Setters!
+        self.name = name
+        self.hp = hp
+        # Атрибути
+        self.__MAX_ATTACK: Final[int] = min(max(1, max_attack), self.__MAX_ATTACK)
+        self.__alive: bool = True
+
+    @final
+    @property
+    def name(self):
+        return self.__name
+
+    @final
+    @name.setter
+    def name(self, name: str):
+        if not name:
+            raise ValueError("Name cannot be empty")
+        self.__name = name
+
+    @final
+    @property
+    def hp(self):
+        return self.hp
+
+    @hp.setter
+    def hp(self, hp: int):
+
+        self.hp = min(max(0, hp), self.__MAX_HP)
+        if self.hp <= 0:
+            self.__alive = False
+
+    @final
+    @property
+    def is_alive(self) -> bool:
+        return self.__alive
+
+    def __str__(self) -> str:
+        return f"{self.name}, - hp: {self.hp}/{self.__MAX_HP}, {"Alive" if self.is_alive else "Dead"}"
+    def take_damage(self, damage: int) -> None:
+        self.hp -= max(0, damage)
+    def make_attack(self)->int:
+        return random.randint(0,self.__MAX_ATTACK)
+    @abstractmethod
+    def ability(self) -> str:
+        ...
