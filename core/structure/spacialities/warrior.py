@@ -27,6 +27,9 @@ class Warrior(Hero, ABC):
     def take_damage(self, damage: int) -> None:
         super().take_damage(damage - self.armor)
         self.armor -= self.__DELTA_ARMOR
+    def ability(self) -> int:
+        ...
 
-
+warrior = Warrior("Warrior", 100, 100, 10)
+print(warrior.armor)
 
