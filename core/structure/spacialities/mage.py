@@ -1,14 +1,11 @@
-import asyncio
 import random
-import time
-from abc import ABC, abstractmethod
-from asyncio import create_task
-from typing import Final, override, final
+from abc import ABC
+from typing import Final, override
 
 from core.structure.base.hero import Hero
 
 
-class Mage(Hero,ABC):
+class Mage(Hero, ABC):
     __MAX_MANA: Final[int] = 200
 
     def __init__(self, name: str, hp: int, max_attack, max_mana: int) -> None:
@@ -24,10 +21,16 @@ class Mage(Hero,ABC):
     @mana.setter
     def mana(self, mana: int) -> None:
         self.__mana = min(self.__MAX_MANA, mana)
-    def take_damage(self, damage: int) -> None:
-        if self.mana >=40:
 
-            super().take_damage(int(damage * random.choice([1,0.8,0.7,0.5,0])))
+    def take_damage(self, damage: int) -> None:
+        if self.mana >= 40:
+
+            super().take_damage(int(damage * random.choice([1, 0.8, 0.7, 0.5, 0])))
             self.mana -= 40
         else:
             super().take_damage(damage)
+    @override
+    def make_attack(self) -> int:
+        damage = super().make_attack()
+        self.mana += int(damage*0.3)
+        return damage
