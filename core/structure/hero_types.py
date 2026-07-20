@@ -1,6 +1,5 @@
-from enum import auto
+from enum import auto, Enum
 
-from mypy.nodes import Enum
 
 class HeroType(Enum):
     PALADIN = auto()

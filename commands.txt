@@ -1,6 +1,9 @@
 #Встановлення бібліотеки mypy
 pip install mypy
 
+#Встановлення бібліотеки pyright
+pip install pyright
+
 #Збереження залежностей (встановлених бібліотек) в файлі
 pip freeze > requirements.txt
 

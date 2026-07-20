@@ -23,17 +23,17 @@ class Squad:
         for _ in range(self.__SIZE):
             match choice(list(HeroType)):
                 case HeroType.PALADIN:
-                    hero = Paladin(generate_name(), randint(15, 25) * 10, randint(4, 9) * 10, randint(3, 5) * 10)
+                    hero = Paladin(generate_name(), randint(200, 240), randint(80, 100), randint(30, 50))
                 case HeroType.BERSERK:
-                    hero = Berserk(generate_name(), randint(10, 20) * 10, randint(10, 15) * 10, randint(1, 2) * 10)
+                    hero = Berserk(generate_name(), randint(140, 180), randint(95, 115), randint(35, 55))
                 case HeroType.WIZARD:
-                    hero = Wizard(generate_name(), randint(10, 20) * 10, randint(5, 10) * 10, randint(3, 5) * 40)
+                    hero = Wizard(generate_name(), randint(195, 235), randint(100, 120), randint(135, 175))
                 case HeroType.WARLOCK:
-                    hero = Warlock(generate_name(), randint(10, 20) * 10, randint(5, 10) * 10, randint(3, 5) * 40)
+                    hero = Warlock(generate_name(), randint(175, 215), randint(105, 125), randint(150, 190))
                 case HeroType.HUNTER:
-                    hero = Hunter(generate_name(), randint(10, 20) * 10, randint(5, 10) * 10, randint(3, 5) * 5)
+                    hero = Hunter(generate_name(), randint(200, 240), randint(80, 100), randint(15, 25))
                 case HeroType.ELF:
-                    hero = Elf(generate_name(), randint(10, 20) * 10, randint(5, 10) * 10, randint(3, 5) * 5)
+                    hero = Elf(generate_name(), randint(150, 190), randint(90, 110), randint(8, 18))
                 case _:
                     raise ValueError("Hero is not defined")
             self.__HEROES.append(hero)
@@ -43,6 +43,8 @@ class Squad:
 
     def any_alive(self) -> bool:
         return any(hero.is_alive for hero in self.__HEROES)
+    def alives(self) -> int:
+        return len([hero for hero in self.__HEROES if hero.is_alive])
 
     def get_hero(self):
 

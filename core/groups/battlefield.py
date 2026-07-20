@@ -86,5 +86,6 @@ class Battlefield:
 
                 )
 
+            result += f"\n Squad 1 = {self.__SQUAD_1.alives()} \n Squad 2 = {self.__SQUAD_2.alives()}  "
             print(result)
 

@@ -33,5 +33,5 @@ class Warrior(Hero, ABC):
         super().take_damage(damage - self.armor)
         self.armor -= self.__DELTA_ARMOR
 
-    def ability(self) -> int:
+    def ability(self) -> str:
         ...

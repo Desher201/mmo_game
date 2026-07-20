@@ -13,9 +13,9 @@ class Hero(ABC):
         self.hp = hp
         # Атрибути
         self.__MAX_HP:Final[int] = min(max(0, hp), self.__MAX_HP)
-        self.max_attack: Final[int] = min(max(1, max_attack), Hero.max_attack)
+        self.max_attack: int = min(max(1, max_attack), Hero.max_attack)
         self.__alive: bool = True
-        self.active: bool = True
+        self.active= True
 
     @final
     @property
